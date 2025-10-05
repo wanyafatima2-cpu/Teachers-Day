@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Teachers Day</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #f5f5dc;
+            color: #2c2c2c;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .card {
+            max-width: 800px;
+            background: #fff;
+            padding: 80px 60px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 400;
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 60px;
+            font-weight: 300;
+            color: #666;
+        }
+
+        .message {
+            font-size: 1.3rem;
+            line-height: 2;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #444;
+        }
+
+        .quote {
+            text-align: center;
+            font-size: 1.5rem;
+            font-style: italic;
+            color: #555;
+            padding: 0 40px;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin: 50px 0;
+        }
+
+        .btn {
+            background-color: #683900;
+            color: #fff;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            letter-spacing: 2px;
+            font-family: 'Georgia', serif;
+            transition: background-color 0.3s;
+            border-radius: 4px;
+        }
+
+        .btn:hover {
+            background-color: #6d5a44;
+        }
+
+        #response {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-top: 30px;
+            min-height: 30px;
+            color: #8b7355;
+            font-weight: 500;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            font-size: 1.1rem;
+            color: #888;
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                padding: 50px 30px;
+            }
+            h1 {
+                font-size: 2.5rem;
+            }
+            .subtitle {
+                font-size: 1.4rem;
+            }
+            .message {
+                font-size: 1.1rem;
+            }
+            .quote {
+                font-size: 1.2rem;
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>HAPPY TEACHERS DAY</h1>
+        <div class="subtitle">Zeeshan Bhai </div>
+        
+        <div class="message">
+            Thank you for teaching us the art of coding. Your patience and dedication 
+            have shaped our understanding of programming and inspired us to keep learning.
+        </div>
+
+        <div class="quote">
+            "Your influence will stay with us for a lifetime"
+        </div>
+
+        <div class="btn-container">
+            <button class="btn" id="appreciateBtn">SHOW APPRECIATION</button>
+            <div id="response"></div>
+        </div>
+
+        <div class="footer">
+            From Wanya Wasea
+        </div>
+    </div>
+
+    <script>
+        const btn = document.getElementById('appreciateBtn');
+        const response = document.getElementById('response');
+        
+        const messages = [
+            'Thank you for everything',
+            'Your lessons inspire us daily',
+            'We are grateful for your guidance',
+            'You make coding enjoyable',
+            'Best teacher we could ask for'
+        ];
+
+        let currentIndex = 0;
+
+        btn.addEventListener('click', function() {
+            response.style.opacity = '0';
+            
+            setTimeout(() => {
+                response.textContent = messages[currentIndex];
+                response.style.transition = 'opacity 0.5s ease';
+                response.style.opacity = '1';
+                
+                currentIndex = (currentIndex + 1) % messages.length;
+            }, 200);
+        });
+    </script>
+</body>
+</html>
